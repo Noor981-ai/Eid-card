@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak Card</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Floating stars -->
+  <img src="star.png" class="star s1"/>
+  <img src="star.png" class="star s2"/>
+  <img src="star.png" class="star s3"/>
+  <img src="star.png" class="star s4"/>
+  <img src="star.png" class="star s5"/>
+  <img src="star.png" class="star s6"/>
+
+  <!-- ══════════════════════════════
+       PAGE 1 — ENTRY SCREEN
+  ══════════════════════════════ -->
+  <div id="entryPage" class="page entry-page">
+
+    <!-- Background card image -->
+    <img src="card.jpg" class="bg-img" alt=""/>
+
+    <div class="entry-overlay">
+      <div class="entry-box">
+        <div class="entry-moon">☽</div>
+        <h1 class="entry-heading">
+          <span class="urdu-line">عید مبارک</span>
+          <span class="eng-line">Eid Mubarak Card</span>
+        </h1>
+
+        <p class="entry-sub">Enter your name to open your special card</p>
+
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="nameInput"
+            class="name-input"
+            placeholder="✦  Enter your name…"
+            autocomplete="off"
+            onkeydown="if(event.key==='Enter') showCard()"
+          />
+        </div>
+
+        <button class="show-btn" onclick="showCard()">
+          <span class="btn-envelope">✉</span>
+          Open My Card
+          <span class="btn-shine"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE 2 — CARD (hidden until name matched)
+       Structure: flip card with front + back
+  ══════════════════════════════ -->
+  <div id="cardPage" class="page card-page" style="display:none;">
+
+    <p class="card-label" id="cardLabel"></p>
+
+    <!-- THE CARD (flip container) -->
+    <div class="flip-container" id="flipContainer">
+      <div class="flipper" id="flipper">
+
+        <!-- ── FRONT FACE ── -->
+        <div class="face front-face">
+          <img src="card.jpg" class="face-bg-img" alt=""/>
+          <div class="face-overlay front-overlay"></div>
+
+          <div class="front-content">
+            <div class="front-top-orn">❧ عيد مبارك ❦</div>
+            <div class="gold-divider"></div>
+            <h2 class="front-eid-title">Eid Mubarak</h2>
+
+            <!-- NORMAL USER — single big photo -->
+            <div class="user-photo-ring" id="userPhotoRing">
+              <img id="userPhoto" src="" alt=""/>
+            </div>
+
+            <!-- HABIBA SPECIAL — 2 photos side by side (hidden by default) -->
+            <div class="dual-photo-row" id="dualPhotoRow" style="display:none;">
+              <div class="dual-ring ring-left">
+                <img id="habibaPic1" src="habiba1.jpg" alt="Habiba"/>
+              </div>
+              <div class="dual-heart">💛</div>
+              <div class="dual-ring ring-right">
+                <img id="habibaPic2" src="habiba2.jpg" alt="Habiba"/>
+              </div>
+            </div>
+
+            <!-- USER NAME on front -->
+            <div class="user-name-front" id="userNameFront"></div>
+
+            <p class="front-wish">تَقَبَّلَ اللّٰهُ مِنَّا وَمِنْكُم</p>
+            <p class="stars-line">✦ ✧ ✦ ✧ ✦</p>
+            <p class="flip-hint">↻ tap to flip for duas</p>
+          </div>
+        </div>
+
+        <!-- ── BACK FACE ── -->
+        <div class="face back-face">
+          <div class="back-bg"></div>
+          <div class="inner-border-back"></div>
+
+          <div class="back-content">
+            <div class="back-top-orn">✿</div>
+            <h3 class="back-dua-head">دُعَاء &amp; Blessings</h3>
+            <div class="purple-divider"></div>
+
+            <!-- User mini row on back -->
+            <div class="back-user-row">
+              <div class="back-mini-ring" id="backMiniRing">
+                <img id="backMiniPhoto" src="" alt=""/>
+              </div>
+              <div class="back-user-text">
+                <div class="back-user-name" id="backUserName"></div>
+                <div class="back-eid-wish">Eid Mubarak 🌙</div>
+              </div>
+            </div>
+
+            <div class="gold-divider small"></div>
+
+            <p class="dua-arabic">اَللّٰهُمَّ تَقَبَّلْ مِنَّا صِيَامَنَا<br/>وَقِيَامَنَا وَصَالِحَ أَعْمَالِنَا</p>
+            <p class="dua-english">"O Allah, accept our fasting, our prayers<br/>and our righteous deeds."</p>
+
+            <div class="blessings-list">
+              <div class="blessing">🌙 May Allah shower His mercy upon you</div>
+              <div class="blessing">🌺 May your prayers be answered</div>
+              <div class="blessing">✨ May peace fill your home &amp; heart</div>
+              <div class="blessing">🤲 May Allah grant you Jannah</div>
+            </div>
+
+            <p class="back-sender">— With love &amp; Duas 🌙</p>
+            <div class="back-bot-orn">✿</div>
+          </div>
+        </div>
+
+      </div><!-- end flipper -->
+    </div><!-- end flip-container -->
+
+    <!-- Buttons below card -->
+    <div class="card-actions">
+      <button class="action-btn flip-btn" onclick="flipCard()" id="flipBtn">↻ Flip Card</button>
+      <button class="action-btn back-btn" onclick="goBack()">← New Name</button>
+    </div>
+
+  </div><!-- end cardPage -->
+
+  <!-- Not found message -->
+  <div id="notFound" class="not-found" style="display:none;">
+    <p>😕 Name not found!<br/></p>
+    <button onclick="goBack()">← Try Again</button>
+  </div>
+
+  <script src="java.js"></script>
+</body>
+</html>
